@@ -5,9 +5,8 @@ export async function getProfile(userId: string) {
     .from("profiles")
     .select(`
       id,
-      email,
       full_name,
-      phone,
+      phone_number,
       birth_date,
       user_conditions (
         conditions (

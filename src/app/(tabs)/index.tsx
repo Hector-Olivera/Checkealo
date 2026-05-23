@@ -61,7 +61,7 @@ export default function Home() {
     <View style={styles.historyItem}>
       <View style={styles.itemLeft}>
         <View style={styles.placeholderIcon}>
-          <Text style={{ fontSize: 18 }}>{item.result === 'Apto' ? '✅' : '❌'}</Text>
+          <Text style={{ fontSize: 18 }}>{item.result === 'safe' ? '✅' : '❌'}</Text>
         </View>
         <View style={{ flex: 1 }}>
           <Text style={styles.productName} numberOfLines={1}>

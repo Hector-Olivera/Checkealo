@@ -86,7 +86,7 @@ export default function EditProfileScreen() {
         );
 
         setPhone(
-          profileData.phone || ""
+          profileData.phone_number || ""
         );
 
         setBirthDate(

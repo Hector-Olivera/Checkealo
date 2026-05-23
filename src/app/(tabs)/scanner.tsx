@@ -62,7 +62,7 @@ export default function ScannerPage() {
                 brand:
                     product.brands || "Marca desconocida",
                 result:
-                    diagnosis.isSafe ? "Apto" : "No Apto",
+                    diagnosis.status,
                 scanned_at: new Date().toISOString(),
                 },
             ]);

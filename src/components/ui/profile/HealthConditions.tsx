@@ -26,18 +26,7 @@ export function HealthConditions({ profile }: Props) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.inputGroup}>
-        <Text style={styles.label}>
-          Correo electrónico
-        </Text>
-
-        <TextInput
-          style={styles.input}
-          value={profile.email ?? ""}
-          editable={false}
-        />
-      </View>
-
+      
       <View style={styles.inputGroup}>
         <Text style={styles.label}>
           Nombre completo
@@ -54,7 +43,7 @@ export function HealthConditions({ profile }: Props) {
 
         <TextInput
           style={styles.input}
-          value={profile.phone ?? ""}
+          value={profile.phone_number ?? ""}
         />
       </View>
 
@@ -75,19 +64,19 @@ export function HealthConditions({ profile }: Props) {
         </Text>
 
         <AppCheckbox
-          label="Diabético"
+          label="Diabetes"
           checked={hasCondition("Diabetes")}
           disabled
         />
 
         <AppCheckbox
-          label="Celíaco"
+          label="Celiaquía"
           checked={hasCondition("Celiaquía")}
           disabled
         />
 
         <AppCheckbox
-          label="Hipertenso"
+          label="Hipertensión"
           checked={hasCondition("Hipertensión")}
           disabled
         />

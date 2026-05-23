@@ -40,13 +40,14 @@ export function ProfileForm() {
       keyboardShouldPersistTaps="handled"
     >
       <ProfileHeader />
-      <EditProfileButton
+      
+
+      <View style={styles.form}>
+        <EditProfileButton
         onPress={() =>
           router.push("/profile/editProfileScreen")
         }
       />
-
-      <View style={styles.form}>
         <HealthConditions profile={profile} />
 
         <LogoutButton />

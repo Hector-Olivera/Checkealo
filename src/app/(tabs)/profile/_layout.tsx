@@ -16,7 +16,7 @@ export default function LayoutProfile() {
       />
 
       <Stack.Screen
-        name="EditProfileScreen"
+        name="editProfileScreen"
         options={{
           title: "Editar Perfil",
         }}

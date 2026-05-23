@@ -23,8 +23,8 @@ export default function EditProfileButton({
 const styles = StyleSheet.create({
   button: {
     position: 'absolute',
-    top: 20,
-    right: 20,
+    top: -40,
+    right: 10,
 
     backgroundColor: '#4A90E2',
 
