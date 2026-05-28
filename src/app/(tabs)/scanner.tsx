@@ -58,7 +58,7 @@ export default function ScannerPage() {
                 user_id: userId,
                 barcode: barcode,
                 product_name:
-                    product.product_name || "Producto desconocido",
+                    product.name || product.product_name || "Producto desconocido",
                 brand:
                     product.brands || "Marca desconocida",
                 result:

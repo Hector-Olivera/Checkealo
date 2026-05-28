@@ -28,13 +28,12 @@ export function useEditProfile() {
   const [error, setError] =
     useState<string | null>(null);
 
-  useEffect(() => {
 
-    if (!userId) return;
+    const loadProfile = async () => {
 
-    const safeUserId = userId;
+      if (!userId) return;
 
-    async function loadProfile() {
+      const safeUserId = userId;
 
       try {
 
@@ -57,7 +56,8 @@ export function useEditProfile() {
 
         setLoadingProfile(false);
       }
-    }
+    };
+    useEffect(() => {
 
     loadProfile();
 
@@ -72,6 +72,8 @@ export function useEditProfile() {
       setLoading(true);
 
       await updateProfile(profileData);
+
+      await loadProfile();
 
       return true;
 
@@ -95,6 +97,7 @@ export function useEditProfile() {
   return {
     profile,
     saveProfile,
+    loadProfile,
     loading,
     loadingProfile,
     error,
