@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useCallback } from "react";
 
 import { getProfile } from "../services/profile.service";
 import { Profile } from "../types/profile.types";
@@ -20,14 +21,12 @@ export function useProfile() {
   const [error, setError] =
     useState<string | null>(null);
 
-  
-  useEffect(() => {
 
-    if (!userId) return;
+    const loadProfile = useCallback(async () => {
 
-    const safeUserId = userId;
+      if (!userId) return;
 
-    async function loadProfile() {
+      const safeUserId = userId;
 
       try {
 
@@ -46,16 +45,19 @@ export function useProfile() {
 
         setLoading(false);
       }
-    }
+    }, [userId]);
+
+    useEffect(() => {
 
     loadProfile();
 
-  }, [userId]);
+  }, [loadProfile]);
 
 
   return {
     profile,
     loading,
     error,
+    loadProfile,
   };
 }

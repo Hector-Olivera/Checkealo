@@ -1,139 +1,137 @@
-# Plantilla React Native
+# Checkealo
 
-Plantilla base profesional para proyectos React Native con Expo + TypeScript. Proporciona una arquitectura limpia y moderna lista para cualquier proyecto o producción. Se pueden agregar features específicas en `src/features/` sin preocuparse por la configuración inicial.
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-181818?style=for-the-badge&logo=supabase&logoColor=3ECF8E)
 
-## 🛠️ Stack Tecnológico
+Mobile application focused on intelligent food management and tracking based on the user's health conditions.
 
-- **Expo SDK** (última versión)
-- **TypeScript** (strict mode)
-- **Expo Router** (navegación basada en archivos)
-- **Zustand** (state management global)
-- **AsyncStorage** (persistencia local)
-- **ESLint + Prettier** (linting y formateo)
+> Originally developed as a collaborative MVP project.  
+> Currently evolving and independently maintained by Andrés Olivera.
 
-## 📦 Instalación
+## Preview
 
-```bash
-npm install
-```
+| Sign Up | Login | Home / History | Scan / Warning | Scan / Not Recommended | Scan / Recommended | Profile | Edit Profile |
+|------|------|------|------|------|------|------|------|
+| ![Sign Up](/docs/Creación-de-cuenta.jpeg) | ![Login](/docs/Inicio-de-sesión.jpeg) | ![History](/docs/Historial.jpeg) | ![Warning](/docs/Atención-Duda.jpeg) | ![Not Recommended](/docs/No-recomendado.jpeg) | ![Recommended](/docs/Producto-apto.jpeg) | ![Profile](/docs/Perfil.jpeg) | ![Edit Profile](/docs/Edición.jpeg) |
 
-## 🚀 Cómo iniciar
-```bash
-npx expo start --tunnel
-```
+## Features
 
-Escaneá el QR con la app **Expo Go** desde tu dispositivo físico (disponible en App Store y Google Play).
+- User authentication
+- Health condition management
+- Customizable user profile
+- Supabase persistence
+- Mobile navigation with Expo Router
+- Scalable component-based architecture
+- Real-time backend integration
 
-> **¿Por qué `--tunnel`?** Este flag crea un túnel para que Expo Go pueda conectarse al servidor de desarrollo aunque haya restricciones de red o el dispositivo no pueda comunicarse directamente con la computadora por LAN.
+## Tech Stack
 
-## 📂 Estructura del Proyecto
+- React Native
+- Expo
+- TypeScript
+- Supabase
+- Expo Router
+- Context API
+- Git & GitHub
 
-```
-rn-starter/
+## Architecture
+
+- Scalable modular architecture
+- Separation of logic, UI, and data access
+- Separation by hooks/services/components
+- Decoupled integration with Supabase
+- Reusable components
+- Centralized management of business logic
+
+## Database Schema
+
+The application uses a relational structure in Supabase to manage users, health conditions, and scan history.
+
+![Database Schema](/docs/database-schema.png)
+
+
+## Project Structure
+
+```text
+Checkealo/
+├── assets/
+│
+├── docs/                      # Screenshots
+│
 ├── src/
-│   ├── app/                 # Rutas de la app (expo-router)
-│   │   ├── _layout.tsx      # Layout principal
-│   │   └── index.tsx        # Pantalla Home
+│   ├── app/                   # Routes and screens (Expo Router)
+│   │   ├── (tabs)/
+│   │   ├── _layout.tsx
+│   │   ├── index.tsx
+│   │   ├── login.tsx
+│   │   └── register.tsx
+│   │
 │   ├── components/
-│   │   └── ui/              # Componentes UI reutilizables
-│   │       ├── Button.tsx
-│   │       ├── Text.tsx
-│   │       ├── Screen.tsx
-│   │       └── Input.tsx
-│   ├── hooks/               # Custom hooks
-│   │   └── useColorScheme.ts
-│   ├── lib/                 # Utilidades y configuración
-│   │   ├── theme.ts         # Tokens de diseño (light/dark)
-│   │   ├── storage.ts       # Helpers de AsyncStorage
-│   │   └── logger.ts        # Logger para desarrollo
-│   ├── services/            # Servicios externos (API, etc.)
-│   │   └── api.client.placeholder.ts
-│   ├── store/               # Estado global (Zustand)
-│   │   └── app.store.ts     # Store de ejemplo
-│   ├── styles/              # Estilos globales
-│   │   └── globals.ts       # Spacing, typography, radius
-│   └── features/            # 🎯 AGREGA TUS FEATURES AQUÍ
-└── assets/                  # Imágenes, fuentes, etc.
+│   │   └── ui/                # Reusable UI components
+│   │
+│   ├── features/
+│   │
+│   ├── hooks/                 # Custom hooks
+│   │
+│   ├── lib/                   # Core configuration and utilities
+│   │
+│   ├── mocks/                 # Mocked development data
+│   │
+│   ├── services/              # APIs and external services
+│   │
+│   ├── store/                 # Global state
+│   │
+│   ├── styles/                # Global styles
+│   │
+│   ├── types/                 # TypeScript definitions
+│   │
+│   └── utils/                 # Helper functions
+│
+├── .env
+├── .eslintrc.cjs
+├── package.json
+├── README.es.md
+└── README.md
 ```
 
-## Cómo agregar una nueva pantalla
+The application follows a modular architecture focused on scalability and component reusability.
 
-Con **expo-router**, simplemente crea un archivo en `src/app/`:
+## Main Contributions
 
-```tsx
-// src/app/profile.tsx
-import React from 'react';
-import Screen from '@/components/ui/Screen';
-import Text from '@/components/ui/Text';
+- Supabase integration
+- Navigation architecture
+- User profile system
+- Reusable component refactoring
 
-export default function Profile() {
-  return (
-    <Screen>
-      <Text>Mi Perfil</Text>
-    </Screen>
-  );
-}
-```
-
-La ruta será automáticamente `/profile`.
-
-## 📐 Absolute Imports
-
-Usa `@/*` para importar desde `src/`:
-
-```tsx
-import Button from '@/components/ui/Button';
-import { storage } from '@/lib/storage';
-import { useAppStore } from '@/store/app.store';
-```
-
-## 🎨 Theming
-
-El sistema de temas está en `src/lib/theme.ts`:
-
-```ts
-theme.light; // { bg, text, muted, primary, border }
-theme.dark; // { bg, text, muted, primary, border }
-```
-
-Usa `useColorScheme()` para detectar el modo del sistema.
-
-## 💾 Persistencia Local
-
-Helpers listos en `src/lib/storage.ts`:
-
-```ts
-await storage.set('key', value);
-const value = await storage.get<Type>('key');
-await storage.remove('key');
-```
-
-## 🗂️ Estado Global (Zustand)
-
-Store de ejemplo en `src/store/app.store.ts`:
-
-```ts
-const ready = useAppStore((state) => state.ready);
-const setReady = useAppStore((state) => state.setReady);
-```
-
-Crea tus propios stores para features específicas.
-
-## ✅ Buenas Prácticas
-
-1. **Estado global**: Crea stores específicos en `src/store/`
-2. **Utilidades**: Agrega helpers en `src/lib/`
-3. **Componentes UI**: Mantén componentes genéricos en `src/components/ui/`
-4. **Features**: Organiza lógica de negocio en `src/features/[nombre-feature]/`
-5. **Servicios**: Configuración de API en `src/services/`
-
-## 🧹 Scripts Disponibles
+## Installation
 
 ```bash
-npm run lint      # Ejecutar ESLint
-npm run format    # Formatear código con Prettier
+git clone <repository>
+cd checkealo
+npm install
+npx expo start
 ```
 
----
+## Environment Variables
 
-**¡Listo para comenzar tu proyecto!** 🚀
+Create a `.env` file:
+
+```env
+EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+EXPO_PUBLIC_SUPABASE_KEY=your_supabase_key
+```
+Create your own Supabase project and add credentials in `.env`.
+
+## Credits
+
+The MVP was originally developed collaboratively as part of an academic project.
+
+Development team:
+- Eliana Ricci
+- Lucas Hood
+- Andrés Olivera
+
+Current independent development and maintenance:
+- Andrés Olivera
